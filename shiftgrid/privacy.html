@@ -31,13 +31,17 @@
 </ul>
 <p>People on the same team can see the team's weekly schedule, including who is out and whether they are out sick. The manager sees requests and sick notes. Employees see their own requests and swap requests sent to them. Nobody outside the team can read the team's data.</p>
 
+<h2>Notifications</h2>
+<p>If a manager allows notifications, ShiftGrid stores a push token for that device so it can alert them when an employee calls in sick, asks for time off, joins or needs a swap approved. If an employee turns on alerts on the employee page, ShiftGrid stores a push token for that browser so it can tell them about swap requests and their manager's decisions. Notifications are sent through Firebase Cloud Messaging and Apple's push service. A push token identifies a device or browser for notifications only, and is removed when sync is turned off, the account is deleted or the employee leaves the team.</p>
+
 <h2>Where the data is kept and who can see it</h2>
 <p>Team data is stored by Google Firebase (Cloud Firestore and Firebase Authentication), which processes it on my behalf under Google's terms. Access is limited by security rules, so only the team's manager and the team's confirmed employees can read it. I can access it only to keep the service running or to help when you ask me for support. Firebase's own privacy information: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
 
 <h2>How long it's kept and how to delete it</h2>
 <ul>
-<li>Managers: in the app, go to Team → Team sync and choose <b>Delete Synced Copy</b>. This removes the team's online data, its employees' memberships and its requests. The schedule on the manager's device stays. Turning Team sync off without deleting keeps the online copy so the manager can turn it back on later.</li>
-<li>Employees: on the employee page, choose <b>Leave this team</b> to remove your membership. A manager can also remove you. Sick days and approved changes stay part of the team's schedule, which the manager controls.</li>
+<li>Managers: to delete your account, go to Team → Team sync and choose <b>Delete Account</b>. This deletes the team's online data, its employees' memberships, requests and push tokens, revokes ShiftGrid's Sign in with Apple access and deletes the account. The schedule on your device stays.</li>
+<li>Managers: to remove only the online copy, choose <b>Delete Synced Copy</b>. This removes the team's online data, its employees' memberships and its requests. The schedule on the manager's device stays. Turning Team sync off without deleting keeps the online copy so the manager can turn it back on later.</li>
+<li>Employees: on the employee page, choose <b>Leave this team</b> to remove your membership, alerts and the browser's anonymous sign-in. A manager can also remove you. Sick days and approved changes stay part of the team's schedule, which the manager controls.</li>
 <li>Invite codes expire after 7 days.</li>
 <li>To have any of your data deleted, email me at the address below.</li>
 </ul>

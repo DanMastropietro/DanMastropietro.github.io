@@ -4,18 +4,46 @@
 <body><main>
 <nav><a href="/">← All apps</a></nav>
 <h1>ShiftGrid Privacy Policy</h1>
-<p class="sub">Effective December 7, 2026</p>
+<p class="sub">Effective December 26, 2026</p>
 
-<p>ShiftGrid is developed by Dan Mastropietro ("I", "me"). This policy explains how the app handles your information.</p>
+<p>ShiftGrid is developed by Dan Mastropietro ("I", "me"). This policy explains how the ShiftGrid app and the ShiftGrid employee web page handle your information.</p>
 
-<h2>Information I collect</h2>
-<p>None. ShiftGrid does not collect, transmit or sell any personal data. There are no accounts, no analytics, no advertising and no third-party tracking in the app.</p>
+<h2>The short version</h2>
+<p>If you use ShiftGrid on your own, everything stays on your device and I collect nothing. If a manager turns on Team sync or Employee access, the team's schedule is stored online in Google Firebase so it can sync between devices and employees can see it. I never sell data, and there is no advertising, no analytics and no tracking.</p>
 
-<h2>Data stored on your device</h2>
-<p>Everything you enter, including team member names, shift assignments, work-location (In-Office or Remote) days, PTO, rotation templates and coverage rules, is stored locally on your device. I cannot see or access it. It may be included in your device backups, which are governed by Apple's privacy policy.</p>
+<h2>Using ShiftGrid on your own (no Team sync)</h2>
+<p>Everything you enter, including team member names, shift assignments, work-location (in-office or remote) days, PTO, sick days, rotation templates and coverage rules, is stored only on your device. I cannot see or access it. It may be included in your device backups, which are governed by Apple's privacy policy.</p>
+
+<h2>Team sync (managers)</h2>
+<p>Team sync is optional. To turn it on, a manager signs in with Apple. ShiftGrid then stores the following in Google Firebase, linked to that Apple sign-in:</p>
+<ul>
+<li>the name Apple shares at sign-in, if any, and an account ID. ShiftGrid does not ask Apple for an email address.</li>
+<li>the team as entered in the app: team member names, job titles and colors, shifts and shift times, daily assignments (office, remote, off, PTO or sick) with any notes, rotation templates and coverage rules.</li>
+</ul>
+<p>This is used only to keep the team in sync across the manager's devices and, if the manager turns on Employee access, to show it to the team's employees.</p>
+
+<h2>Employee access and the employee web page</h2>
+<p>If a manager turns on Employee access, employees can join the team on the ShiftGrid employee web page using an invite code. Employees don't create an account. The page signs in anonymously, which gives that browser a random ID. When an employee joins, ShiftGrid stores:</p>
+<ul>
+<li>that random ID, the invite code used, and which person on the team they say they are, once the manager confirms it.</li>
+<li>sick days they report. Only "Sick" and an optional note are stored. ShiftGrid never asks for the reason, and employees should not include medical details.</li>
+<li>time-off and shift-swap requests: the dates, an optional note, and whether they were approved.</li>
+</ul>
+<p>People on the same team can see the team's weekly schedule, including who is out and whether they are out sick. The manager sees requests and sick notes. Employees see their own requests and swap requests sent to them. Nobody outside the team can read the team's data.</p>
+
+<h2>Where the data is kept and who can see it</h2>
+<p>Team data is stored by Google Firebase (Cloud Firestore and Firebase Authentication), which processes it on my behalf under Google's terms. Access is limited by security rules, so only the team's manager and the team's confirmed employees can read it. I can access it only to keep the service running or to help when you ask me for support. Firebase's own privacy information: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
+
+<h2>How long it's kept and how to delete it</h2>
+<ul>
+<li>Managers: in the app, go to Team → Team sync and choose <b>Delete Synced Copy</b>. This removes the team's online data, its employees' memberships and its requests. The schedule on the manager's device stays. Turning Team sync off without deleting keeps the online copy so the manager can turn it back on later.</li>
+<li>Employees: on the employee page, choose <b>Leave this team</b> to remove your membership. A manager can also remove you. Sick days and approved changes stay part of the team's schedule, which the manager controls.</li>
+<li>Invite codes expire after 7 days.</li>
+<li>To have any of your data deleted, email me at the address below.</li>
+</ul>
 
 <h2>Information about your team</h2>
-<p>ShiftGrid stores the team member details you choose to enter only on your device. You are responsible for entering only the information you need to plan schedules and for following your organization's policies on sharing staff information.</p>
+<p>Managers decide what to enter about their team. Enter only what you need to plan schedules, and follow your organization's policies on sharing staff information.</p>
 
 <h2>Exports and sharing</h2>
 <p>When you export a PNG schedule card or an .ics calendar file, the file is created on your device and shared only where you choose to send it, using the iOS share sheet (for example Slack, Teams, Mail or Files). Once shared, the file is handled by the app or service you sent it to and is subject to that service's privacy policy.</p>
@@ -24,13 +52,13 @@
 <p>If you email me for support, I receive your email address and whatever you include in the message. I use it only to respond to you and do not share it.</p>
 
 <h2>Children</h2>
-<p>ShiftGrid is not directed at children under 13 and does not knowingly collect information from anyone.</p>
+<p>ShiftGrid is a workplace tool. It is not directed at children under 13 and does not knowingly collect information from them.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
 
 <h2>Contact</h2>
-<p>Questions about this policy: <a href="mailto:ShiftGridSupport@icloud.com">ShiftGridSupport@icloud.com</a></p>
+<p>Questions about this policy or requests to delete data: <a href="mailto:ShiftGridSupport@icloud.com">ShiftGridSupport@icloud.com</a></p>
 
 <footer>© 2026 Dan Mastropietro · <a href="/shiftgrid/support.html">Support</a></footer>
 </main></body></html>

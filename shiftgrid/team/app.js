@@ -134,6 +134,8 @@ function showJoin() {
   $("who").textContent = "";
   const fromLink = params.get("code") || (location.hash.length > 1 ? location.hash.slice(1) : "");
   if (fromLink) $("code").value = normalizeCode(fromLink);
+  // The Home Screen copy of the page has its own storage, so joining in Safari wouldn't carry over.
+  $("iosTip").hidden = !(vapidKey && isIOS && !isStandalone);
   show("join");
 }
 
@@ -539,7 +541,7 @@ async function renderAlertsCard() {
   if (!alertsSupported) {
     if (isIOS && !isStandalone) {
       // iPhone and iPad only allow web alerts for pages added to the Home Screen.
-      $("alertsText").textContent = "On iPhone: tap the Share button, then Add to Home Screen. Open ShiftGrid from your Home Screen and turn alerts on there.";
+      $("alertsText").textContent = "On iPhone: tap the Share button, then Add to Home Screen. Open ShiftGrid from your Home Screen, join with your invite code once more, and turn alerts on there.";
       $("alertsOn").hidden = true;
       card.hidden = false;
     } else {

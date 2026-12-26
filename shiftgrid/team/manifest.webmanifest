@@ -1,7 +1,6 @@
 {
   "name": "ShiftGrid for employees",
   "short_name": "ShiftGrid",
-  "start_url": "/shiftgrid/team/",
   "scope": "/shiftgrid/team/",
   "display": "standalone",
   "background_color": "#ffffff",

@@ -100,3 +100,9 @@ dialog h2 { margin-top: 0; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; max-width: calc(100vw - 32px); }
 [hidden] { display: none !important; }
+
+.card.alerts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 12px; margin: 0 0 12px;
+  border-radius: 12px; background: rgba(59, 130, 246, .1); }
+.card.alerts[hidden] { display: none; }
+.card.alerts .grow { flex: 1 1 200px; }
+.card.alerts p { margin: 4px 0 0; }

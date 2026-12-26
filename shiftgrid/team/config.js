@@ -8,3 +8,8 @@ export const firebaseConfig = {
   messagingSenderId: "330903473314",
   appId: "1:330903473314:web:9bda7c210598b2f4371bfb",
 };
+
+// Web push key for employee alerts: Firebase console > Project settings > Cloud Messaging >
+// Web configuration > Web Push certificates > Generate key pair, then paste the public key here.
+// While it's empty the page doesn't offer alerts.
+export const vapidKey = "BOj7mL3zsZAs8K5kQa2trdm0oAW4GOaAuT23Mf7fY4NzO-BbKLETKgx0Mrbj-1oQmGDit7Rd7y2nsIGBGxGNtU0";

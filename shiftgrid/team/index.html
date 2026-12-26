@@ -7,6 +7,9 @@
 <title>ShiftGrid for employees</title>
 <meta name="description" content="See your office and work-from-home days, call in sick and request time off for your ShiftGrid team.">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="ShiftGrid">
 </head>
 <body>
 <header class="top">
@@ -58,6 +61,15 @@
       <button id="prevWeek" aria-label="Previous week">‹</button>
       <div id="weekLabel"></div>
       <button id="nextWeek" aria-label="Next week">›</button>
+    </div>
+
+    <div id="alertsCard" class="card alerts" hidden>
+      <div class="grow">
+        <strong>Get alerts on this phone</strong>
+        <p id="alertsText" class="small muted">Know right away when a coworker asks to swap, or your manager answers a request.</p>
+      </div>
+      <button id="alertsOn" class="primary">Turn on</button>
+      <button id="alertsDismiss" class="link" aria-label="Not now">Not now</button>
     </div>
 
     <div class="tab" id="tab-week"><div id="myDays" class="days"></div></div>

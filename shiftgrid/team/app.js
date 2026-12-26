@@ -3,11 +3,12 @@
 // then see their week, call in sick (goes straight onto the schedule) and send time-off
 // and swap requests (the manager approves them in the ShiftGrid app).
 // Data layout and permissions: firebase/firestore.rules.
-import { firebaseConfig } from "./config.js";
+import { firebaseConfig, vapidKey } from "./config.js";
 import {
-  initializeApp, getAuth, signInAnonymously, onAuthStateChanged, signOut, connectAuthEmulator,
+  initializeApp, getAuth, signInAnonymously, onAuthStateChanged, signOut, deleteUser, connectAuthEmulator,
   getFirestore, connectFirestoreEmulator, doc, collection, getDoc, setDoc, addDoc, updateDoc,
   deleteDoc, onSnapshot, query, where, serverTimestamp,
+  getMessaging, getToken, deleteToken, isSupported,
 } from "./firebase.js";
 
 const app = initializeApp(firebaseConfig);
@@ -221,6 +222,7 @@ function route() {
   listenRequests();
   show("main");
   render();
+  renderAlertsCard();
 }
 
 function initials(name = "") {
@@ -375,6 +377,9 @@ function requestItem(r, actions) {
   }
   if (r.note) sub.textContent += ` · ${r.note}`;
   body.append(title, sub);
+  if (r.type === "swap" && r.status === "awaitingCoworker" && r.memberId === state.person.memberId) {
+    actions = [...actions, actionButton("Text them", () => nudgeCoworker(r.swapWithMemberId), "link")];
+  }
   const status = document.createElement("span");
   status.className = `status ${r.status}`;
   status.textContent = STATUS_LABEL[r.status] || r.status;
@@ -472,7 +477,8 @@ $("swapDialog").addEventListener("close", async () => {
     });
     state.tab = "requests";
     render();
-    toast("Sent to your coworker.");
+    // Without alerts on, the coworker only sees it next time they open the page.
+    toast("Sent. Tap Text them to give your coworker a heads-up.");
   } catch (error) { toast(friendly(error)); }
 });
 
@@ -487,9 +493,11 @@ $("leave").addEventListener("click", async () => {
   if (!confirmLeave()) return;
   const teamId = state.teamId;
   stopAll();
+  await alertsOffForThisBrowser();
   try { await deleteDoc(doc(db, "teams", teamId, "people", state.user.uid)); } catch {}
   store.set(TEAM_KEY, null);
-  await signOut(auth);
+  // Leaving deletes this browser's sign-in too, so nothing about the employee is kept.
+  try { await deleteUser(state.user); } catch { await signOut(auth); }
 });
 // The page avoids browser confirm() so it also works inside embedded web views.
 function confirmLeave() {
@@ -509,3 +517,81 @@ onAuthStateChanged(auth, (user) => {
   if (user && teamId) enterTeam(teamId);
   else showJoin();
 });
+
+// ---- Alerts on this phone (web push) and nudging a coworker -----------------------------------
+
+const ALERTS_DISMISSED = "shiftgrid.alertsDismissed";
+const TOKEN_KEY = "shiftgrid.pushToken";
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+  || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let alertsSupported = null;
+
+async function renderAlertsCard() {
+  const card = $("alertsCard");
+  if (!vapidKey || store.get(ALERTS_DISMISSED)) { card.hidden = true; return; }
+  if (alertsSupported === null) alertsSupported = await isSupported().catch(() => false);
+  const tokens = state.person?.pushTokens || [];
+  const permission = typeof Notification === "undefined" ? "default" : Notification.permission;
+  if (permission === "granted" && tokens.length && store.get(TOKEN_KEY) && tokens.includes(store.get(TOKEN_KEY))) {
+    card.hidden = true; return;
+  }
+  if (!alertsSupported) {
+    if (isIOS && !isStandalone) {
+      // iPhone and iPad only allow web alerts for pages added to the Home Screen.
+      $("alertsText").textContent = "On iPhone: tap the Share button, then Add to Home Screen. Open ShiftGrid from your Home Screen and turn alerts on there.";
+      $("alertsOn").hidden = true;
+      card.hidden = false;
+    } else {
+      card.hidden = true;
+    }
+    return;
+  }
+  if (permission === "denied") {
+    $("alertsText").textContent = "Alerts are blocked for this page. Allow notifications for this site in your browser settings to get them.";
+    $("alertsOn").hidden = true;
+  } else {
+    $("alertsOn").hidden = false;
+  }
+  card.hidden = false;
+}
+
+async function turnOnAlerts() {
+  const permission = await Notification.requestPermission();
+  if (permission !== "granted") { renderAlertsCard(); return; }
+  const registration = await navigator.serviceWorker.register("firebase-messaging-sw.js");
+  const token = await getToken(getMessaging(app), { vapidKey, serviceWorkerRegistration: registration });
+  if (!token) throw new Error("no-token");
+  const ref = doc(db, "teams", state.teamId, "people", state.user.uid);
+  const others = (state.person.pushTokens || []).filter((t) => t !== token).slice(-4);
+  await updateDoc(ref, { pushTokens: [...others, token] });
+  store.set(TOKEN_KEY, token);
+  toast("Alerts are on for this phone.");
+}
+
+async function alertsOffForThisBrowser() {
+  const token = store.get(TOKEN_KEY);
+  if (!token) return;
+  store.set(TOKEN_KEY, null);
+  try { await deleteToken(getMessaging(app)); } catch {}
+}
+
+$("alertsOn").addEventListener("click", async () => {
+  const b = $("alertsOn");
+  b.disabled = true;
+  try { await turnOnAlerts(); } catch (error) { toast("Couldn't turn on alerts. Try again in a moment."); console.warn(error); }
+  b.disabled = false;
+  renderAlertsCard();
+});
+$("alertsDismiss").addEventListener("click", () => { store.set(ALERTS_DISMISSED, "1"); $("alertsCard").hidden = true; });
+
+/** Opens the phone's share sheet (or Messages) so the employee can tell the coworker themselves. */
+async function nudgeCoworker(memberId) {
+  const name = state.members.get(memberId)?.name?.split(/\s+/)[0] || "";
+  const text = `Hi${name ? " " + name : ""}, I sent you a shift swap request in ShiftGrid. Can you take a look? ${location.origin}/shiftgrid/team/`;
+  if (navigator.share) {
+    try { await navigator.share({ text }); } catch {}
+  } else {
+    location.href = `sms:?&body=${encodeURIComponent(text)}`;
+  }
+}

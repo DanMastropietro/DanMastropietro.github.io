@@ -2,149 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3B82F6">
-<title>ShiftGrid for employees</title>
-<meta name="description" content="See your office and work-from-home days, call in sick and request time off for your ShiftGrid team.">
-<link rel="stylesheet" href="style.css">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="ShiftGrid">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftGrid for employees has moved</title>
+<link rel="canonical" href="https://shiftgridapp.com/team/">
+<script>
+  // The employee page now lives at shiftgridapp.com; keep any invite code in the link.
+  location.replace("https://shiftgridapp.com/team/" + location.search + location.hash);
+</script>
+<meta http-equiv="refresh" content="0; url=https://shiftgridapp.com/team/">
 </head>
-<body>
-<header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span>ShiftGrid</div>
-  <div id="who" class="who"></div>
-</header>
-
-<main id="app" aria-live="polite">
-  <section class="screen" id="loading"><p class="muted">Loading…</p></section>
-
-  <section class="screen" id="join" hidden>
-    <h1>Join your team</h1>
-    <p>Enter the code your manager sent you. You don't need an account or password.</p>
-    <form id="joinForm" class="stack">
-      <label for="code">Invite code</label>
-      <input id="code" name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="K7Q4-MXAB" required>
-      <button type="submit" class="primary">Join team</button>
-      <p id="iosTip" class="small muted" hidden>On iPhone? For alerts, first tap the Share button and Add to Home Screen, then open ShiftGrid from your Home Screen and join there.</p>
-      <p id="joinError" class="error" hidden></p>
-    </form>
-    <p class="small muted">Managers create invite codes in the ShiftGrid iPhone or iPad app, in the Team tab.</p>
-    <p class="small muted">By joining, your manager's team can see your schedule, sick days and requests. <a href="/shiftgrid/privacy.html">Privacy policy</a></p>
-  </section>
-
-  <section class="screen" id="pick" hidden>
-    <h1>Which one is you?</h1>
-    <p>Tap your name. Your manager will confirm it.</p>
-    <div id="pickList" class="list"></div>
-  </section>
-
-  <section class="screen" id="waiting" hidden>
-    <h1>Almost there</h1>
-    <p id="waitingText">Your manager needs to confirm that this is you. This page updates by itself once they do.</p>
-    <button id="repick" class="link">That's not me, pick again</button>
-  </section>
-
-  <section class="screen" id="off" hidden>
-    <h1>Not switched on yet</h1>
-    <p>You've joined the team, but your manager hasn't switched on employee access yet. This page updates by itself once they do.</p>
-  </section>
-
-  <section class="screen" id="main" hidden>
-    <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="week" aria-selected="true">My week</button>
-      <button role="tab" data-tab="team" aria-selected="false">Team</button>
-      <button role="tab" data-tab="requests" aria-selected="false">Requests<span id="reqBadge" class="badge" hidden></span></button>
-    </nav>
-
-    <div class="weeknav">
-      <button id="prevWeek" aria-label="Previous week">‹</button>
-      <div id="weekLabel"></div>
-      <button id="nextWeek" aria-label="Next week">›</button>
-    </div>
-
-    <div id="alertsCard" class="card alerts" hidden>
-      <div class="grow">
-        <strong>Get alerts on this phone</strong>
-        <p id="alertsText" class="small muted">Know right away when a coworker asks to swap, or your manager answers a request.</p>
-      </div>
-      <button id="alertsOn" class="primary">Turn on</button>
-      <button id="alertsDismiss" class="link" aria-label="Not now">Not now</button>
-    </div>
-
-    <div class="tab" id="tab-week"><div id="myDays" class="days"></div></div>
-    <div class="tab" id="tab-team" hidden><div class="scroll"><table id="teamGrid" class="grid"></table></div></div>
-    <div class="tab" id="tab-requests" hidden>
-      <div class="actions">
-        <button id="newTimeOff" class="primary">Request time off</button>
-        <button id="newSwap">Swap a day</button>
-      </div>
-      <h2 id="incomingTitle" hidden>Swaps sent to you</h2>
-      <div id="incoming" class="list"></div>
-      <h2>Your requests</h2>
-      <div id="mine" class="list"></div>
-    </div>
-
-    <footer class="foot">
-      <button id="leave" class="link danger">Leave this team</button>
-      <p class="small muted"><a href="/shiftgrid/privacy.html">Privacy policy</a> · <a href="/shiftgrid/support.html">Support</a></p>
-    </footer>
-  </section>
-</main>
-
-<dialog id="sickDialog">
-  <form method="dialog" class="stack" id="sickForm">
-    <h2>Call in sick</h2>
-    <p id="sickDay"></p>
-    <p class="small muted">This goes on the schedule straight away and your manager is told. You don't need to give a reason, and please don't add medical details.</p>
-    <label for="sickNote">Note for your manager (optional)</label>
-    <input id="sickNote" maxlength="200" placeholder="e.g. Back tomorrow">
-    <div class="row">
-      <button value="cancel" formnovalidate>Cancel</button>
-      <button value="ok" class="primary danger-bg">I'm sick</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog id="timeOffDialog">
-  <form method="dialog" class="stack" id="timeOffForm">
-    <h2>Request time off</h2>
-    <label for="toStart">First day</label>
-    <input type="date" id="toStart" required>
-    <label for="toEnd">Last day</label>
-    <input type="date" id="toEnd" required>
-    <label for="toNote">Note (optional)</label>
-    <input id="toNote" maxlength="200" placeholder="e.g. Family trip">
-    <p class="small muted">Your manager approves it before it goes on the schedule.</p>
-    <div class="row">
-      <button value="cancel" formnovalidate>Cancel</button>
-      <button value="ok" class="primary">Send request</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog id="swapDialog">
-  <form method="dialog" class="stack" id="swapForm">
-    <h2>Swap a day</h2>
-    <label for="swMine">Your day</label>
-    <input type="date" id="swMine" required>
-    <label for="swWith">Swap with</label>
-    <select id="swWith" required></select>
-    <label for="swTheirs">Their day</label>
-    <input type="date" id="swTheirs" required>
-    <label for="swNote">Note (optional)</label>
-    <input id="swNote" maxlength="200">
-    <p class="small muted">Your coworker accepts first, then your manager approves.</p>
-    <div class="row">
-      <button value="cancel" formnovalidate>Cancel</button>
-      <button value="ok" class="primary">Send to coworker</button>
-    </div>
-  </form>
-</dialog>
-
-<div id="toast" class="toast" role="status" hidden></div>
-
-<script type="module" src="app.js"></script>
+<body style="font-family: -apple-system, sans-serif; padding: 24px">
+<p>The ShiftGrid employee page has moved to <a href="https://shiftgridapp.com/team/">shiftgridapp.com/team</a>.</p>
 </body>
 </html>
